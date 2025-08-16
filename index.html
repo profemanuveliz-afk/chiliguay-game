@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardianes de Chillihuay — Juego Educativo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Guardianes de Chillihuay</h1>
+    <p class="subtitle">Explora, aprende y protege los petroglifos de Chillihuay</p>
+  </header>
+
+  <main class="layout">
+    <section class="game-panel">
+      <canvas id="game" width="960" height="540" aria-label="Juego tipo plataformas"></canvas>
+
+      <div class="hud">
+        <div><strong>Nivel:</strong> <span id="levelName">—</span></div>
+        <div><strong>Puntos:</strong> <span id="score">0</span></div>
+        <div><strong>Vidas:</strong> <span id="lives">3</span></div>
+        <div><strong>Glifos:</strong> <span id="glyphs">0</span>/<span id="glyphsTotal">0</span></div>
+        <button id="muteBtn" class="btn">🔊</button>
+        <button id="restartBtn" class="btn">↻ Reiniciar</button>
+      </div>
+
+      <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="card">
+          <h2 id="overlayTitle">¡Bienvenido/a!</h2>
+          <p id="overlayText">
+            Usa <kbd>←</kbd><kbd>→</kbd> para moverte y <kbd>Espacio</kbd> o <kbd>↑</kbd> para saltar.
+            En móviles, usa los botones en pantalla. Reúne glifos para desbloquear datos del
+            <strong>Museo Virtual</strong>.
+          </p>
+          <button id="overlayBtn" class="btn">Comenzar</button>
+        </div>
+      </div>
+
+      <div id="factModal" class="overlay hidden" role="dialog" aria-modal="true">
+        <div class="card card-large">
+          <h3 id="factTitle">Dato de Chillihuay</h3>
+          <figure class="fact-figure">
+            <img id="factImg" alt="Ilustración o referencia del dato" />
+            <figcaption id="factCaption"></figcaption>
+          </figure>
+          <p id="factText"></p>
+          <button id="factClose" class="btn">Continuar</button>
+        </div>
+      </div>
+
+      <div class="touch-controls">
+        <button id="btnLeft" aria-label="Izquierda">◀</button>
+        <button id="btnJump" aria-label="Saltar">⤒</button>
+        <button id="btnRight" aria-label="Derecha">▶</button>
+      </div>
+    </section>
+
+    <aside class="museum-panel">
+      <h2>Museo Virtual</h2>
+      <p>Desbloquea tarjetas al recolectar glifos en el juego. Toca cada tarjeta para leer su dato.</p>
+      <div id="museumGrid" class="grid"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <small>
+      Proyecto educativo para revalorar los Petroglifos de Chillihuay (Río Grande, Condesuyos, Arequipa).
+      Contenidos pedagógicos inspirados en el documento de proyecto EUREKA 2025 del aula 5.º “A”.
+    </small>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>

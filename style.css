@@ -1,0 +1,180 @@
+/* =======================
+   Guardianes de Chillihuay — Estilos básicos
+   ======================= */
+:root{
+  --bg: #0f172a;        /* slate-900 */
+  --panel: #111827;     /* gray-900 */
+  --card: #1f2937;      /* gray-800 */
+  --muted: #94a3b8;     /* slate-400 */
+  --text: #e5e7eb;      /* gray-200 */
+  --accent: #a3e635;    /* lime-400 */
+  --accent-2: #22d3ee;  /* cyan-400 */
+  --warning: #fbbf24;   /* amber-400 */
+  --danger: #fb7185;    /* rose-400 */
+  --ok: #34d399;        /* emerald-400 */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  background: linear-gradient(180deg, #0b1023, var(--bg));
+  color: var(--text);
+}
+
+.site-header{
+  text-align: center;
+  padding: 1rem;
+  border-bottom: 1px solid #1f2937;
+}
+.site-header h1{ margin: .2rem 0; font-size: clamp(1.5rem, 2vw + 1rem, 2.2rem); }
+.subtitle { color: var(--muted); margin: 0; }
+
+.layout{
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.game-panel{
+  background: var(--panel);
+  border: 1px solid #111827;
+  border-radius: 18px;
+  padding: .75rem;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+canvas#game{
+  width: 100%;
+  height: auto;
+  display: block;
+  background: linear-gradient(180deg, #0a2540 0%, #0f3c49 50%, #2c5530 50.1%, #3a2c15 100%);
+  border-radius: 12px;
+}
+
+.hud{
+  margin-top: .5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: .95rem;
+}
+.btn{
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid #253041;
+  padding: .5rem .8rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover{ border-color: var(--accent-2); }
+
+.overlay{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  display: grid;
+  place-items: center;
+}
+.hidden{ display: none; }
+.card{
+  background: var(--card);
+  border: 1px solid #263142;
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+  max-width: 640px;
+  width: min(92%, 640px);
+  box-shadow: 0 25px 60px rgba(0,0,0,.35);
+}
+.card-large{ max-width: 760px; }
+.card h2, .card h3{ margin-top: 0; }
+
+.fact-figure{
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+.fact-figure img{
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid #2b3a50;
+}
+
+.touch-controls{
+  position: absolute;
+  inset: auto 0 10px 0;
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  pointer-events: none;
+}
+.touch-controls button{
+  pointer-events: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  background: rgba(31,41,55,.75);
+  border: 1px solid #2b3a50;
+  color: #e5e7eb;
+}
+
+.museum-panel{
+  background: var(--panel);
+  border: 1px solid #111827;
+  border-radius: 18px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.museum-card{
+  background: var(--card);
+  border: 1px solid #263142;
+  border-radius: 14px;
+  padding: .75rem;
+  cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.museum-card.locked{
+  opacity: .65;
+  filter: grayscale(.3);
+}
+.museum-card:hover{ transform: translateY(-2px); border-color: var(--accent-2); }
+.museum-card h4{
+  margin: 0 0 .25rem 0;
+  font-size: 1rem;
+}
+.museum-badge{
+  font-size: .7rem;
+  display: inline-block;
+  padding: .2rem .5rem;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+.site-footer{
+  text-align: center;
+  color: var(--muted);
+  padding: 1rem;
+  border-top: 1px solid #1f2937;
+}
+
+/* Responsivo */
+@media (max-width: 1100px){
+  .layout{ grid-template-columns: 1fr; }
+  .museum-panel{ order: 2; }
+  .game-panel{ order: 1; }
+  .fact-figure{ grid-template-columns: 1fr; }
+}
